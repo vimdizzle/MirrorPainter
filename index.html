@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ff8ab8" />
+    <title>Mira's Mirror Painter</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero">
+        <div class="logo-mark" aria-hidden="true">✦</div>
+        <div>
+          <p class="eyebrow">A little art studio for</p>
+          <h1>Mira's Mirror Painter</h1>
+        </div>
+        <button id="soundButton" class="icon-button" type="button" aria-pressed="false" aria-label="Turn fun music on" title="Fun music">♫</button>
+      </header>
+
+      <section class="studio" aria-label="Mirror painting studio">
+        <aside class="tool-panel" aria-label="Painting tools">
+          <div class="tool-group color-tools">
+            <p class="tool-label">Pick a color</p>
+            <div id="colorPalette" class="palette" role="group" aria-label="Color palette"></div>
+            <label class="custom-color-option" title="Pick your own color">
+              <input id="customColor" class="custom-color-button" type="color" value="#ff5c96" aria-label="Choose a custom paint color" />
+              <span>Custom</span>
+            </label>
+          </div>
+
+          <div class="tool-group">
+            <label class="tool-label" for="brushSize">Brush size <output id="brushSizeValue">18</output></label>
+            <input id="brushSize" type="range" min="4" max="54" value="18" />
+          </div>
+
+          <div class="tool-group">
+            <p class="tool-label">Mirror magic</p>
+            <label class="select-wrap" for="mirrorSelect">
+              <select id="mirrorSelect">
+                <option value="vertical">↔ Vertical mirror (side to side)</option>
+                <option value="horizontal">↕ Horizontal mirror (top to bottom)</option>
+                <option value="quad">✣ Quad mirror (four corners)</option>
+                <option value="hex">✿ Hex kaleidoscope (six-fold)</option>
+                <option value="none">✎ Free paint (no mirror)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="tool-group tune-tools">
+            <label class="tool-label" for="tuneSelect">Choose a tune</label>
+            <label class="select-wrap" for="tuneSelect">
+              <select id="tuneSelect">
+                <option value="bouncy">🎈 Bouncy day</option>
+                <option value="twinkle">✨ Twinkle trail</option>
+                <option value="sunny">🌞 Sunny march</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="tool-group stamp-tools">
+            <p class="tool-label">Paint or emoji stamps</p>
+            <button id="paintModeButton" class="paint-mode-button active" type="button" aria-pressed="true">🖌️ Paintbrush</button>
+            <div id="emojiPalette" class="emoji-palette" role="group" aria-label="Emoji stamps"></div>
+          </div>
+
+          <div class="action-row">
+            <button id="undoButton" class="secondary-button" type="button" disabled>↶ Undo</button>
+            <button id="clearButton" class="secondary-button" type="button">⌫ Clear</button>
+          </div>
+          <button id="saveButton" class="save-button" type="button">Save my picture ✨</button>
+          <button id="galleryButton" class="gallery-button" type="button">🖼 My pictures</button>
+        </aside>
+
+        <section class="canvas-card">
+          <div class="canvas-topline">
+            <p id="canvasHint">Draw on one side and watch the magic happen!</p>
+            <span class="sparkle-count" aria-hidden="true">✦ ✧ ✦</span>
+          </div>
+          <div id="canvasFrame" class="canvas-frame">
+            <canvas id="paintCanvas" aria-label="Drawing canvas. Use a mouse, trackpad, or touch to paint."></canvas>
+            <div id="verticalAxis" class="axis axis-x" aria-hidden="true"></div>
+            <div id="horizontalAxis" class="axis axis-y" aria-hidden="true"></div>
+            <div id="hexAxes" class="hex-axes" aria-hidden="true">
+              <i style="--rotation: 0deg"></i><i style="--rotation: 60deg"></i><i style="--rotation: 120deg"></i>
+              <i style="--rotation: 180deg"></i><i style="--rotation: 240deg"></i><i style="--rotation: 300deg"></i>
+            </div>
+            <div id="emptyMessage" class="empty-message" aria-hidden="true">
+              <span>🖌️</span>
+              <p>Make your first<br />magic mark!</p>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <footer>
+        <p>Tip: Try the four-corners mirror to make a beautiful butterfly or snowflake.</p>
+      </footer>
+    </main>
+    <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
+    <section id="galleryModal" class="gallery-modal" aria-modal="true" aria-labelledby="galleryTitle" hidden>
+      <div class="gallery-card">
+        <button id="closeGalleryButton" class="close-gallery" type="button" aria-label="Close my pictures">×</button>
+        <p class="eyebrow">Mira's little museum</p>
+        <h2 id="galleryTitle">My pictures</h2>
+        <p class="gallery-intro">Every saved picture also lives here on this device.</p>
+        <div id="galleryGrid" class="gallery-grid"></div>
+      </div>
+    </section>
+    <script src="app.js"></script>
+  </body>
+</html>
