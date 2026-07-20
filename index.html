@@ -21,6 +21,7 @@
 
       <section class="studio" aria-label="Mirror painting studio">
         <aside class="tool-panel" aria-label="Painting tools">
+          <div class="tool-options">
           <div class="tool-group color-tools">
             <p class="tool-label">Pick a color</p>
             <div id="colorPalette" class="palette" role="group" aria-label="Color palette"></div>
@@ -72,13 +73,16 @@
             </div>
             <div id="emojiPalette" class="emoji-palette" role="group" aria-label="Emoji stamps"></div>
           </div>
-
-          <div class="action-row">
-            <button id="undoButton" class="secondary-button" type="button" disabled>↶ Undo</button>
-            <button id="clearButton" class="secondary-button" type="button">⌫ Clear</button>
           </div>
-          <button id="saveButton" class="save-button" type="button">Save my picture ✨</button>
-          <button id="galleryButton" class="gallery-button" type="button">🖼 My pictures</button>
+
+          <div class="tool-actions">
+            <div class="action-row">
+              <button id="undoButton" class="secondary-button" type="button" disabled>↶ Undo</button>
+              <button id="clearButton" class="secondary-button" type="button">⌫ Clear</button>
+            </div>
+            <button id="saveButton" class="save-button" type="button">Save my picture ✨</button>
+            <button id="galleryButton" class="gallery-button" type="button">🖼 My pictures</button>
+          </div>
         </aside>
 
         <section class="canvas-card">
