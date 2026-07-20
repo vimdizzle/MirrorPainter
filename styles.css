@@ -33,7 +33,9 @@ h1 { margin: 0; font-family: "Baloo 2", cursive; font-size: clamp(1.8rem, 4vw, 2
 
 .studio { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 24px; align-items: start; }
 .tool-panel, .canvas-card { border: 1px solid rgba(255,255,255,.85); background: rgba(255,255,255,.77); box-shadow: var(--shadow); backdrop-filter: blur(9px); }
-.tool-panel { padding: 22px; border-radius: 28px; }
+.tool-panel { display: flex; flex-direction: column; padding: 22px; border-radius: 28px; }
+.tool-options { flex: 0 1 auto; }
+.tool-actions { flex: 0 0 auto; margin-top: auto; }
 .tool-group { padding: 0 0 20px; margin: 0 0 19px; border-bottom: 2px dashed #e6d8f1; }
 .tool-label { display: block; margin: 0 0 11px; color: #70588c; font-size: .84rem; font-weight: 800; letter-spacing: .04em; }
 .tool-label output { float: right; padding: 0 7px; border-radius: 12px; color: #fff; background: #a58bc8; font-size: .75rem; }
@@ -106,4 +108,153 @@ footer p { margin: 0; }
 
 @media (max-width: 900px) { .studio { grid-template-columns: 1fr; } .tool-panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 22px; } .tool-group { margin-bottom: 15px; } .action-row { grid-column: 1 / -1; align-self: start; } .save-button, .gallery-button { grid-column: span 1; align-self: start; margin-top: 0; } canvas { height: min(86vw, 600px); } }
 @media (max-width: 620px) { .app-shell { width: min(100% - 20px, 1200px); padding-top: 19px; } .hero { margin-bottom: 17px; } .logo-mark { width: 47px; height: 47px; font-size: 25px; } .tool-panel { display: block; padding: 17px; } .tool-group { margin-bottom: 16px; padding-bottom: 16px; } .canvas-card { padding: 10px; border-radius: 22px; } .canvas-topline { padding: 2px 4px 9px; } .canvas-topline p { font-size: .75rem; } .sparkle-count { font-size: .8rem; } canvas { height: 94vw; min-height: 330px; } .gallery-card { padding: 27px 18px 20px; } }
-@media (min-width: 901px) and (max-width: 1100px) and (orientation: landscape) { .app-shell { width: min(100% - 28px, 1060px); padding: 13px 0; } .hero { margin-bottom: 10px; } .logo-mark { width: 46px; height: 46px; border-radius: 16px 16px 16px 5px; font-size: 24px; } .hero { gap: 10px; } .eyebrow { font-size: .68rem; } h1 { font-size: 1.65rem; } .icon-button { width: 39px; height: 39px; font-size: 1.15rem; } .studio { grid-template-columns: 242px minmax(0, 1fr); gap: 14px; } .tool-panel { padding: 13px; border-radius: 22px; } .tool-group { margin-bottom: 5px; padding-bottom: 6px; } .tool-label { margin-bottom: 4px; font-size: .7rem; } .palette { gap: 6px; } .color-button, .custom-color-button { width: 29px; } .custom-color-button { height: 29px; } .custom-color-option { margin-top: 3px; font-size: .53rem; } .background-palette { gap: 6px; } .background-button { width: 22px; height: 22px; } .select-wrap select { padding: 8px 28px 8px 9px; font-size: .65rem; } .select-wrap::after { right: 12px; width: 7px; height: 7px; } .paint-tools { gap: 5px; margin-bottom: 5px; } .paint-mode-button { min-height: 31px; padding: 5px 3px; font-size: .63rem; } .emoji-palette { gap: 4px; } .emoji-button { width: 31px; height: 27px; border-radius: 9px; font-size: 1rem; } .action-row { gap: 6px; } .secondary-button { padding: 7px 3px; font-size: .7rem; } .save-button { margin-top: 5px; padding: 9px; font-size: .78rem; box-shadow: 0 5px 0 #e76e9c, 0 7px 11px rgba(213,84,135,.2); } .gallery-button { margin-top: 5px; padding: 7px; font-size: .68rem; } .canvas-card { padding: 11px; border-radius: 23px; } .canvas-topline { min-height: 23px; padding: 0 3px 7px; } .canvas-topline p { font-size: .7rem; } canvas { height: calc(100vh - 150px); min-height: 0; } footer { display: none; } }
+@media (min-width: 901px) and (max-width: 1100px), (min-width: 901px) and (max-height: 750px) {
+  html, body { height: 100%; overflow: hidden; }
+  .app-shell { display: flex; flex-direction: column; width: min(100% - 24px, 1060px); height: 100dvh; padding: 8px 0; }
+  .hero { flex: 0 0 42px; gap: 9px; margin-bottom: 7px; }
+  .logo-mark { width: 40px; height: 40px; border-radius: 14px 14px 14px 4px; font-size: 21px; }
+  .eyebrow { font-size: .61rem; }
+  h1 { font-size: 1.45rem; }
+  .icon-button { width: 35px; height: 35px; font-size: 1.02rem; }
+  .studio { flex: 1; min-height: 0; grid-template-columns: 280px minmax(0, 1fr); gap: 12px; align-items: stretch; }
+  .tool-panel, .canvas-card { height: 100%; overflow: hidden; }
+  .tool-panel { padding: 10px; border-radius: 19px; }
+  .tool-group { margin-bottom: 3px; padding-bottom: 4px; }
+  .tool-label { margin-bottom: 3px; font-size: .63rem; }
+  .palette { gap: 5px; }
+  .color-button, .custom-color-button { width: 26px; }
+  .custom-color-button { height: 26px; }
+  .custom-color-option { gap: 2px; margin-top: 2px; font-size: .49rem; }
+  .background-palette { gap: 5px; }
+  .background-button { width: 19px; height: 19px; }
+  .select-wrap select { padding: 6px 25px 6px 7px; font-size: .59rem; }
+  .select-wrap::after { right: 10px; width: 6px; height: 6px; }
+  .paint-tools { gap: 4px; margin-bottom: 3px; }
+  .paint-mode-button { min-height: 27px; padding: 4px 2px; font-size: .57rem; }
+  .emoji-palette { gap: 3px; }
+  .emoji-button { width: 28px; height: 24px; border-radius: 8px; font-size: .9rem; }
+  .action-row { gap: 5px; }
+  .secondary-button { padding: 6px 3px; font-size: .64rem; }
+  .save-button { margin-top: 5px; padding: 8px; font-size: .7rem; box-shadow: 0 4px 0 #e76e9c, 0 6px 9px rgba(213,84,135,.2); }
+  .gallery-button { margin-top: 5px; padding: 6px; font-size: .62rem; }
+  .canvas-card { display: flex; flex-direction: column; padding: 9px; border-radius: 20px; }
+  .canvas-topline { flex: 0 0 21px; min-height: 21px; padding: 0 2px 5px; }
+  .canvas-topline p { font-size: .64rem; }
+  .canvas-frame { flex: 1; min-height: 0; }
+  canvas { width: 100%; height: 100%; min-height: 0; }
+  footer { display: none; }
+}
+
+@media (min-width: 1101px) and (min-height: 751px) and (max-height: 950px) {
+  html, body { height: 100%; overflow: hidden; }
+  .app-shell { display: flex; flex-direction: column; width: min(1400px, calc(100% - 48px)); height: 100dvh; padding: 18px 0; }
+  .hero { flex: 0 0 56px; margin-bottom: 12px; }
+  .studio { flex: 1; min-height: 0; grid-template-columns: 350px minmax(0, 1fr); gap: 22px; align-items: stretch; }
+  .tool-panel, .canvas-card { height: 100%; overflow: hidden; }
+  .tool-panel { display: flex; padding: 15px; }
+  .tool-group { margin-bottom: 7px; padding-bottom: 7px; }
+  .tool-label { margin-bottom: 5px; font-size: .73rem; }
+  .palette { gap: 5px; }
+  .color-button, .custom-color-button { width: 29px; }
+  .custom-color-button { height: 29px; }
+  .custom-color-option { margin-top: 3px; font-size: .52rem; }
+  .background-palette { gap: 6px; }
+  .background-button { width: 22px; height: 22px; }
+  .select-wrap select { padding: 8px 27px 8px 8px; font-size: .63rem; }
+  .paint-tools { gap: 5px; margin-bottom: 5px; }
+  .paint-mode-button { min-height: 31px; padding: 5px 3px; font-size: .61rem; }
+  .emoji-palette { gap: 4px; }
+  .emoji-button { width: 28px; height: 27px; border-radius: 8px; font-size: .9rem; }
+  .action-row { gap: 7px; }
+  .secondary-button { padding: 7px 3px; font-size: .68rem; }
+  .save-button, .gallery-button { align-self: start; margin-top: 6px; }
+  .save-button { padding: 9px; font-size: .74rem; box-shadow: 0 5px 0 #e76e9c, 0 7px 11px rgba(213,84,135,.2); }
+  .gallery-button { padding: 8px; font-size: .67rem; }
+  .canvas-card { display: flex; flex-direction: column; padding: 13px; }
+  .canvas-topline { flex: 0 0 25px; min-height: 25px; padding: 0 3px 8px; }
+  .canvas-topline p { font-size: .74rem; }
+  .canvas-frame { flex: 1; min-height: 0; }
+  canvas { width: 100%; height: 100%; min-height: 0; }
+  footer { display: none; }
+}
+
+/* Keep the roomy desktop canvas while presenting one calm, consistent tool column. */
+@media (min-width: 1101px) and (min-height: 751px) and (max-height: 950px) {
+  .studio { grid-template-columns: 330px minmax(0, 1fr); }
+  .tool-panel { display: flex; padding: 16px; }
+  .tool-group { margin: 0 0 9px; padding: 0 0 9px; }
+  .tool-label { margin-bottom: 6px; font-size: .75rem; }
+  .palette { gap: 8px; }
+  .color-button, .custom-color-button { width: 33px; }
+  .custom-color-button { height: 33px; }
+  .custom-color-option { margin-top: 5px; font-size: .56rem; }
+  .background-palette { gap: 8px; }
+  .background-button { width: 24px; height: 24px; }
+  .select-wrap select { min-height: 36px; padding: 8px 30px 8px 10px; font-size: .67rem; }
+  .paint-tools { gap: 8px; margin-bottom: 7px; }
+  .paint-mode-button { min-height: 36px; padding: 7px; font-size: .68rem; }
+  .emoji-palette { gap: 5px; }
+  .emoji-button { width: 33px; height: 30px; border-radius: 9px; font-size: 1rem; }
+  .action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 0; }
+  .secondary-button { display: flex; align-items: center; justify-content: center; min-height: 36px; padding: 7px; font-size: .7rem; }
+  .save-button, .gallery-button { display: flex; align-items: center; justify-content: center; width: 100%; margin-top: 9px; }
+  .save-button { min-height: 42px; padding: 9px; font-size: .78rem; }
+  .gallery-button { min-height: 36px; padding: 7px; font-size: .7rem; }
+}
+
+/* The app itself always fits the visible desktop/tablet viewport; only the canvas flexes. */
+@media (min-width: 901px) {
+  html, body { height: 100%; overflow: hidden; }
+  .app-shell { display: flex; flex-direction: column; height: 100dvh; }
+  .studio { flex: 1; min-height: 0; }
+  .tool-panel, .canvas-card { height: 100%; overflow: hidden; }
+  .canvas-card { display: flex; flex-direction: column; }
+  .canvas-topline { flex: 0 0 auto; }
+  .canvas-frame { flex: 1; min-height: 0; }
+  canvas { height: 100%; min-height: 0; }
+  footer { display: none; }
+}
+
+@media (min-width: 621px) {
+  .tool-options { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-between; min-height: 0; }
+  .tool-actions { margin-top: 0; }
+}
+
+/* Narrow portrait screens need a compact layout so the action controls never fall below the fold. */
+@media (max-width: 620px) {
+  html, body { height: 100%; overflow: hidden; }
+  .app-shell { display: flex; flex-direction: column; width: min(100% - 14px, 620px); height: 100dvh; padding: 7px 0; }
+  .hero { flex: 0 0 46px; gap: 8px; margin: 0 3px 6px; }
+  .logo-mark { width: 39px; height: 39px; border-radius: 13px 13px 13px 4px; font-size: 21px; }
+  .eyebrow { display: none; }
+  h1 { font-size: 1.42rem; }
+  .icon-button { width: 34px; height: 34px; font-size: 1rem; }
+  .studio { flex: 1; min-height: 0; grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); gap: 7px; }
+  .tool-panel { display: flex; padding: 8px; border-radius: 19px; }
+  .tool-options { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8px; }
+  .color-tools, .stamp-tools { grid-column: 1 / -1; }
+  .tool-group { margin: 0 0 5px; padding: 0 0 5px; }
+  .tool-label { margin-bottom: 3px; font-size: .66rem; }
+  .palette { gap: 5px; }
+  .color-button, .custom-color-button { width: 28px; }
+  .custom-color-button { height: 28px; }
+  .custom-color-option { margin-top: 2px; font-size: .5rem; }
+  .background-palette { gap: 4px; }
+  .background-button { width: 20px; height: 20px; }
+  .select-wrap select { min-height: 30px; padding: 6px 24px 6px 7px; font-size: .58rem; }
+  .paint-tools { gap: 6px; margin-bottom: 4px; }
+  .paint-mode-button { min-height: 29px; padding: 5px; font-size: .6rem; }
+  .emoji-palette { gap: 4px; }
+  .emoji-button { width: 29px; height: 25px; font-size: .88rem; }
+  .tool-actions { margin-top: 2px; }
+  .action-row { gap: 6px; }
+  .secondary-button { display: flex; align-items: center; justify-content: center; min-height: 29px; padding: 5px; font-size: .62rem; }
+  .save-button { display: flex; align-items: center; justify-content: center; min-height: 35px; margin-top: 5px; padding: 7px; font-size: .68rem; }
+  .gallery-button { display: flex; align-items: center; justify-content: center; min-height: 29px; margin-top: 5px; padding: 5px; font-size: .62rem; }
+  .canvas-card { display: flex; flex-direction: column; min-height: 0; height: auto; padding: 8px; border-radius: 19px; }
+  .canvas-topline { flex: 0 0 19px; min-height: 19px; padding: 0 2px 4px; }
+  .canvas-topline p { font-size: .6rem; }
+  .canvas-frame { flex: 1; min-height: 0; }
+  canvas { width: 100%; height: 100%; min-height: 0; }
+  footer { display: none; }
+}
