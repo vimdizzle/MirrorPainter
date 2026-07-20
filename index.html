@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#ff8ab8" />
     <title>Mira's Mirror Painter</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -34,6 +35,11 @@
             <input id="brushSize" type="range" min="4" max="54" value="18" />
           </div>
 
+          <div class="tool-group background-tools">
+            <p class="tool-label">Canvas background</p>
+            <div id="backgroundPalette" class="background-palette" role="group" aria-label="Canvas background color"></div>
+          </div>
+
           <div class="tool-group">
             <p class="tool-label">Mirror magic</p>
             <label class="select-wrap" for="mirrorSelect">
@@ -60,7 +66,10 @@
 
           <div class="tool-group stamp-tools">
             <p class="tool-label">Paint or emoji stamps</p>
-            <button id="paintModeButton" class="paint-mode-button active" type="button" aria-pressed="true">🖌️ Paintbrush</button>
+            <div class="paint-tools" role="group" aria-label="Paint tools">
+              <button id="paintModeButton" class="paint-mode-button active" type="button" aria-pressed="true">🖌️ Paintbrush</button>
+              <button id="eraserButton" class="paint-mode-button" type="button" aria-pressed="false">⌫ Eraser</button>
+            </div>
             <div id="emojiPalette" class="emoji-palette" role="group" aria-label="Emoji stamps"></div>
           </div>
 

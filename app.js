@@ -2,6 +2,7 @@ const canvas = document.querySelector('#paintCanvas');
 const frame = document.querySelector('#canvasFrame');
 const context = canvas.getContext('2d');
 const palette = document.querySelector('#colorPalette');
+const backgroundPalette = document.querySelector('#backgroundPalette');
 const brushInput = document.querySelector('#brushSize');
 const brushValue = document.querySelector('#brushSizeValue');
 const customColor = document.querySelector('#customColor');
@@ -9,6 +10,7 @@ const mirrorSelect = document.querySelector('#mirrorSelect');
 const tuneSelect = document.querySelector('#tuneSelect');
 const emojiPalette = document.querySelector('#emojiPalette');
 const paintModeButton = document.querySelector('#paintModeButton');
+const eraserButton = document.querySelector('#eraserButton');
 const undoButton = document.querySelector('#undoButton');
 const clearButton = document.querySelector('#clearButton');
 const saveButton = document.querySelector('#saveButton');
@@ -25,8 +27,10 @@ const galleryGrid = document.querySelector('#galleryGrid');
 const closeGalleryButton = document.querySelector('#closeGalleryButton');
 
 const colors = ['#ff5c96', '#ff9d43', '#ffd94c', '#5ccf91', '#58b9ec', '#7d78e9', '#b66bd8', '#8c5a42', '#ffffff', '#36435a'];
+const backgroundColors = ['#fffefa', '#fff0f6', '#fff7d7', '#e7f9f0', '#e7f5ff', '#eee7ff'];
 const emojis = ['🦄', '🌈', '⭐', '🦋', '❤️', '🌸', '🐱', '🚀', '🍓', '🦖'];
 let color = colors[0];
+let canvasBackground = backgroundColors[0];
 let brushSize = Number(brushInput.value);
 let mirrorMode = 'vertical';
 let toolMode = 'paint';
@@ -50,15 +54,29 @@ function makePalette() {
     button.setAttribute('aria-label', `Choose color ${index + 1}`);
     button.addEventListener('click', () => {
       color = shade;
-      toolMode = 'paint';
-      paintModeButton.classList.add('active');
-      paintModeButton.setAttribute('aria-pressed', 'true');
-      document.querySelectorAll('.emoji-button').forEach((item) => item.classList.remove('active'));
+      selectTool('paint');
       document.querySelectorAll('.color-button').forEach((item) => item.classList.toggle('active', item === button));
       customColor.classList.remove('active');
       chirp(510);
     });
     palette.append(button);
+  });
+}
+
+function makeBackgroundPalette() {
+  backgroundColors.forEach((shade, index) => {
+    const button = document.createElement('button');
+    button.className = `background-button${index === 0 ? ' active' : ''}`;
+    button.style.setProperty('--background', shade);
+    button.type = 'button';
+    button.setAttribute('aria-label', `Choose canvas background ${index + 1}`);
+    button.addEventListener('click', () => {
+      canvasBackground = shade;
+      frame.style.setProperty('--canvas-background', shade);
+      document.querySelectorAll('.background-button').forEach((item) => item.classList.toggle('active', item === button));
+      chirp(650 + index * 18);
+    });
+    backgroundPalette.append(button);
   });
 }
 
@@ -70,10 +88,8 @@ function makeEmojiPalette() {
     button.textContent = emoji;
     button.setAttribute('aria-label', `Use ${emoji} emoji stamp`);
     button.addEventListener('click', () => {
-      toolMode = 'emoji';
+      selectTool('emoji');
       selectedEmoji = emoji;
-      paintModeButton.classList.remove('active');
-      paintModeButton.setAttribute('aria-pressed', 'false');
       document.querySelectorAll('.emoji-button').forEach((item) => item.classList.toggle('active', item === button));
       document.querySelectorAll('.color-button').forEach((item) => item.classList.remove('active'));
       customColor.classList.remove('active');
@@ -81,6 +97,17 @@ function makeEmojiPalette() {
     });
     emojiPalette.append(button);
   });
+}
+
+function selectTool(mode) {
+  toolMode = mode;
+  const painting = mode === 'paint';
+  const erasing = mode === 'eraser';
+  paintModeButton.classList.toggle('active', painting);
+  paintModeButton.setAttribute('aria-pressed', painting);
+  eraserButton.classList.toggle('active', erasing);
+  eraserButton.setAttribute('aria-pressed', erasing);
+  if (mode !== 'emoji') document.querySelectorAll('.emoji-button').forEach((item) => item.classList.remove('active'));
 }
 
 function resizeCanvas() {
@@ -124,6 +151,8 @@ function symmetryPoints(point) {
 function drawSegment(from, to) {
   const fromPoints = symmetryPoints(from);
   const toPoints = symmetryPoints(to);
+  context.save();
+  context.globalCompositeOperation = toolMode === 'eraser' ? 'destination-out' : 'source-over';
   context.strokeStyle = color;
   context.lineWidth = brushSize * window.devicePixelRatio;
   for (let index = 0; index < fromPoints.length; index += 1) {
@@ -132,9 +161,12 @@ function drawSegment(from, to) {
     context.lineTo(toPoints[index].x, toPoints[index].y);
     context.stroke();
   }
+  context.restore();
 }
 
 function stamp(point) {
+  context.save();
+  context.globalCompositeOperation = toolMode === 'eraser' ? 'destination-out' : 'source-over';
   context.fillStyle = color;
   context.beginPath();
   context.arc(point.x, point.y, (brushSize * window.devicePixelRatio) / 2, 0, Math.PI * 2);
@@ -144,6 +176,7 @@ function stamp(point) {
     context.arc(mirrored.x, mirrored.y, (brushSize * window.devicePixelRatio) / 2, 0, Math.PI * 2);
     context.fill();
   });
+  context.restore();
 }
 
 function stampEmoji(point) {
@@ -348,18 +381,18 @@ customColor.addEventListener('input', () => {
   color = customColor.value;
   customColor.style.setProperty('--custom-color', color);
   customColor.classList.add('active');
-  toolMode = 'paint';
-  paintModeButton.classList.add('active');
-  paintModeButton.setAttribute('aria-pressed', 'true');
+  selectTool('paint');
   document.querySelectorAll('.color-button, .emoji-button').forEach((item) => item.classList.remove('active'));
 });
 
 paintModeButton.addEventListener('click', () => {
-  toolMode = 'paint';
-  paintModeButton.classList.add('active');
-  paintModeButton.setAttribute('aria-pressed', 'true');
-  document.querySelectorAll('.emoji-button').forEach((item) => item.classList.remove('active'));
+  selectTool('paint');
   chirp(560);
+});
+
+eraserButton.addEventListener('click', () => {
+  selectTool('eraser');
+  chirp(390);
 });
 
 undoButton.addEventListener('click', () => {
@@ -386,7 +419,7 @@ saveButton.addEventListener('click', () => {
   exportCanvas.width = canvas.width;
   exportCanvas.height = canvas.height;
   const exportContext = exportCanvas.getContext('2d');
-  exportContext.fillStyle = '#fffefa';
+  exportContext.fillStyle = canvasBackground;
   exportContext.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
   exportContext.drawImage(canvas, 0, 0);
   const picture = exportCanvas.toDataURL('image/png');
@@ -407,6 +440,7 @@ window.addEventListener('keydown', (event) => { if (event.key === 'Escape') clos
 soundButton.addEventListener('click', toggleMusic);
 
 makePalette();
+makeBackgroundPalette();
 makeEmojiPalette();
 resizeCanvas();
 updateHint();
